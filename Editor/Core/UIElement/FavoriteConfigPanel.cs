@@ -7,6 +7,9 @@ using UnityEngine.UIElements;
 
 namespace SaintsHierarchy.Editor.Core.UIElement
 {
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public class FavoriteConfigPanel : VisualElement
     {
         public readonly UnityEvent<bool> NeedCloseEvent = new UnityEvent<bool>();

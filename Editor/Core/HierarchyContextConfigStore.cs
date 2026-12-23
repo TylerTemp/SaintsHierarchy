@@ -9,6 +9,9 @@ using Object = UnityEngine.Object;
 namespace SaintsHierarchy.Editor.Core
 {
     [InitializeOnLoad]
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal static class HierarchyContextConfigStore
     {
         internal static event Action Changed;

@@ -3,6 +3,9 @@ using SaintsHierarchy.Editor.Core.Draw;
 
 namespace SaintsHierarchy.Editor.Core.Utils
 {
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public static class CacheAndUtil
     {
         private static RichTextDrawer _richTextDrawer;

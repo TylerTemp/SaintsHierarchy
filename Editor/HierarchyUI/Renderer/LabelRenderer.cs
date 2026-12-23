@@ -11,6 +11,9 @@ using UnityEngine.UIElements;
 
 namespace SaintsHierarchy.Editor.HierarchyUI.Renderer
 {
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public class LabelRenderer : VisualElement
     {
         private static readonly RichTextDrawer TextDrawer = new RichTextDrawer();

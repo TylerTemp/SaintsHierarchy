@@ -18,7 +18,10 @@ using UnityEditor.AddressableAssets.Settings;
 
 namespace SaintsHierarchy.Editor.Core.Utils
 {
-    public static class SceneSelector
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+#endif
+    public static partial class SceneSelector
     {
         public static void Show(Scene scene, Rect position, Action onSelected = null)
         {

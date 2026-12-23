@@ -9,6 +9,9 @@ using UnityEngine.UIElements.Experimental;
 namespace SaintsHierarchy.Editor.HierarchyUI
 {
     [UxmlElement]
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public partial class FavoriteButton : Button
     {
         private static VisualTreeAsset _template;

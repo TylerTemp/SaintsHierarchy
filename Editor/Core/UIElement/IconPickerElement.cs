@@ -11,6 +11,9 @@ namespace SaintsHierarchy.Editor.Core.UIElement
     [UxmlElement]
 #endif
     // ReSharper disable once PartialTypeWithSinglePart
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public partial class IconPickerElement: BindableElement, INotifyValueChanged<string>
     {
 #if !UNITY_6000_0_OR_NEWER

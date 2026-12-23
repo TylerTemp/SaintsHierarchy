@@ -3,6 +3,9 @@ using System.Collections.Generic;
 
 namespace SaintsHierarchy.Editor.Core
 {
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal static class ContextMenuDefaults
     {
         internal static readonly Dictionary<string, string[]> DefaultIcons = new Dictionary<string, string[]>(StringComparer.Ordinal)

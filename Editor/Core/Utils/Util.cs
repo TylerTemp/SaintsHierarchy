@@ -20,6 +20,9 @@ using Object = UnityEngine.Object;
 
 namespace SaintsHierarchy.Editor.Core.Utils
 {
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public static class Util
     {
         private static readonly string[] ResourceSearchFolder = {
@@ -266,7 +269,16 @@ namespace SaintsHierarchy.Editor.Core.Utils
             }
             if (type == null && fullSearch)
             {
-                foreach (Assembly searchAssembly in AppDomain.CurrentDomain.GetAssemblies())
+
+                IReadOnlyList<Assembly> assemblies =
+#if UNITY_6000_4_OR_NEWER
+                    UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies()
+#else
+                    AppDomain.CurrentDomain.GetAssemblies()
+#endif
+                ;
+
+                foreach (Assembly searchAssembly in assemblies)
                 {
                     type = FindTypeInAssembly(searchAssembly, split);
                     if (type != null)

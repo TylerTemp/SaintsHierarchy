@@ -4,6 +4,9 @@ using UnityEngine.UIElements;
 
 namespace SaintsHierarchy.Editor.Core.UIElement.TreeDropdown
 {
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public static class TreeIndentUtil
     {
         private static VisualTreeAsset _treeRowIndentIconTemplate;

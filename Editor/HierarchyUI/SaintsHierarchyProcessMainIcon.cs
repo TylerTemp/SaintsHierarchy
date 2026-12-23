@@ -10,6 +10,9 @@ using UnityEngine.UIElements;
 
 namespace SaintsHierarchy.Editor.HierarchyUI
 {
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public static class SaintsHierarchyProcessMainIcon
     {
         private const string PrefabOverlayClass = "saints-hierarchy-main-icon-prefab-overlay";

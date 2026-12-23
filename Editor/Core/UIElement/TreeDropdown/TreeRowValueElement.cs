@@ -11,6 +11,9 @@ namespace SaintsHierarchy.Editor.Core.UIElement.TreeDropdown
     [UxmlElement]
 #endif
     // ReSharper disable once ClassNeverInstantiated.Global
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public partial class TreeRowValueElement: TreeRowAbsElement
     {
         public readonly UnityEvent OnClickedEvent = new UnityEvent();

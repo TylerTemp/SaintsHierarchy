@@ -66,6 +66,9 @@ namespace SaintsHierarchy.Editor.Core.UIElement
 #if UNITY_6000_0_OR_NEWER
     [UxmlElement]
 #endif
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public partial class ColorPickerElement : BindableElement, INotifyValueChanged<ColorPickerResult>
     {
 #if !UNITY_6000_0_OR_NEWER

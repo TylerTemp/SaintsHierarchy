@@ -11,6 +11,9 @@ namespace SaintsHierarchy.Editor.HierarchyUI
 {
     // New Hierarchy adapter. Resolver, popup, and customization use the same root snapshot as Legacy.
     [InitializeOnLoad]
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal static class HierarchyContextMenuAdapter
     {
         private static readonly Dictionary<HierarchyView, Binding> Views = new Dictionary<HierarchyView, Binding>();

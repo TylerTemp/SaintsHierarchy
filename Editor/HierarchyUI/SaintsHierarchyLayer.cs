@@ -12,6 +12,9 @@ using UnityEngine.UIElements;
 
 namespace SaintsHierarchy.Editor.HierarchyUI
 {
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public static class SaintsHierarchyLayer
     {
         private const string ColumnId = "saints-hierarchy-layer";
